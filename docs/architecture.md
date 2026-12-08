@@ -1,0 +1,9 @@
+# Arquitecturas propias y separación del programa
+
+U-Net5 utiliza cinco reducciones XY y cinco expansiones, GroupNorm/ReLU, conexiones skip concatenadas y seis logits sin activación final. El baseline tiene 4.915.782 parámetros, base16 y máximo256. Aquí se cuentan reducciones, no convoluciones individuales. La variante3D conserva la resolución Z en el encoder/decoder XY, usa bloques Conv3D y genera una predicción volumétrica; no es una red isotrópica ni una ejecución oficial de nnU-Net.
+
+PelviNeXt-A utiliza bloques propios ConvNeXt: convolución depthwise, normalización, expansión y conexión residual, con fusión multiescala y sin atención. PelviNeXt-C añade atención en bottleneck. Profundidad, bloques, kernel, expansión y context_fusion se configuran mediante YAML. Las implementaciones están en models/blocks/pelvinext.py. Se probaron los nueve pares de modelo y modalidad con forward/backward y salidas de seis canales. GCViT y Transformers no se incorporaron como arquitecturas adicionales de entrenamiento.
+
+El flujo de entrenamiento es main.py → Training.train → Functions.config → models.registry y Training.engine. La pérdida en logits respeta loss_valid; inferencia y métricas aplican sigmoid y umbral0,5. Las etapas comparten bibliotecas de datos y normalización. Dataset_Generation, Evaluation, Benchmarks, Inference y DICOM tienen CLI independientes, sin importar main.py. Los pesos externos nunca pasan por Training.engine.
+
+Las configuraciones históricas pueden contener campos inactivos heredados, por ejemplo encoder GCViT. La elección real la determina model y se comprueba contra el state_dict. El baseline conserva estos campos por trazabilidad; el registry entrena únicamente las tres arquitecturas propias. Las opciones de optimizador, scheduler y deep supervision que este motor no implementa se rechazan explícitamente.

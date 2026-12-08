@@ -1,0 +1,10 @@
+patients: [P003]
+dataset_root: Data/Procesados
+models:
+  - name: U-Net5
+    prediction: outputs/predictions/baseline_P003
+    manifest: inference.json
+  - name: CADS
+    prediction: outputs/external/cads/P003
+  - name: TotalSegmentator
+    prediction: outputs/external/totalsegmentator_retry/P003

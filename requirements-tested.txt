@@ -1,0 +1,12 @@
+# Snapshot of versions ACTUALLY tested in Conda mi.
+# CUDA wheel availability/platform must be checked on another server.
+torch==2.14.1+cu132
+numpy==2.2.6
+scipy==1.15.3
+scikit-image==0.25.2
+pydicom==3.0.2
+matplotlib==3.10.9
+PyYAML==6.0.3
+pandas==2.3.3
+psutil==7.2.2
+pytest==9.2.0

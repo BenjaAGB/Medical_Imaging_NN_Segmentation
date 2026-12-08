@@ -1,0 +1,12 @@
+model: pelvinext_a
+mode: 2d
+normalization: multi_window
+augmentation: rotation
+rotation_degrees: 6.0
+augmentation_probability: 0.5
+loss: bce_dice
+sampling: mixed
+epochs: 100
+batch_size: 8
+lr: 0.0003
+seed: 42

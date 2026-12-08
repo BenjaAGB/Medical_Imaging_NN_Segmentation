@@ -1,0 +1,4 @@
+nnunetv2==2.6.2
+TotalSegmentator==2.11.0
+SimpleITK>=2.4
+nibabel>=5

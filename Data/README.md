@@ -1,0 +1,2 @@
+# Datos privados
+Originales/: copia byte a byte de CT monoframe y RTSTRUCT de los 100 pacientes aceptados. Los nombres de carpeta son seudónimos; el contenido DICOM conserva información sensible. Procesados/: HU float32, máscaras uint8 y validez de etiquetas regeneradas. manifests/: SHA256 y decisiones aprobadas; también privados. Nunca subir esta carpeta a Git ni servicios externos. Las políticas/splits privados se suministran al trasladar la carpeta completa.

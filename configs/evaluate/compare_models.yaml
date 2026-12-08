@@ -1,0 +1,9 @@
+dataset_root: Data/Procesados
+split: val
+models:
+  - name: baseline_unet5_25d
+    checkpoint: checkpoints/baseline/best.pth
+  - name: pelvinext_a_25d_s43
+    checkpoint: checkpoints/pelvinext_a/best.pth
+  - name: pelvinext_c_25d_s43
+    checkpoint: checkpoints/pelvinext_c/best.pth

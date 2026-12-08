@@ -1,0 +1,13 @@
+model: pelvinext_c
+mode: 3d
+normalization: multi_window
+augmentation: none
+loss: bce_dice
+sampling: natural
+patch_voxels: [8, 128, 128]
+epochs: 100
+batch_size: 1
+num_workers: 0
+lr: 0.0003
+seed: 42
+steps_per_epoch: 100

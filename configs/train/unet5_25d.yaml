@@ -1,0 +1,17 @@
+model: unet5
+mode: 2_5d
+normalization: multi_window
+windows: [[-160, 240], [-500, 1500]]
+augmentation: none
+loss: bce_dice
+bce_weight: 0.5
+dice_weight: 0.5
+sampling: mixed
+epochs: 100
+batch_size: 8
+lr: 0.0003
+weight_decay: 0.01
+seed: 43
+num_workers: 0
+early_stopping_patience: 15
+dataset_root: Data/Procesados

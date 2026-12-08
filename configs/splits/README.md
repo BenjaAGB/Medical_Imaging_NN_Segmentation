@@ -1,0 +1,1 @@
+Las particiones clínicas congeladas se suministran privadamente en Data/manifests/splits.json. No se sortean ni incluyen identidades clínicas en Git. Para datos sintéticos, scripts.create_synthetic_demo genera sus propios splits sin PHI.

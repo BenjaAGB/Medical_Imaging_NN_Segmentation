@@ -1,0 +1,16 @@
+run_id: portable_v2
+version: 5.2.0-portable
+seed: 42
+split_fractions: [0.7, 0.15, 0.15]
+context_slices: 3
+spacing_tolerance_mm: 0.05
+plane_tolerance_mm: 0.1
+selected_rois: [VEJIGA, RECTO, BULBO, FEMUR DER, FEMUR IZQ, VS]
+C: 6
+exclude_selection_rois: [External, DUMMY]
+max_neighbor_distance_mm: 5.0
+geometry_recovery_policy: quarantine_pending_human_visual_review
+ct_duplicate_policy: collapse_byte_identical
+roi_mapping: {BULBO PENEANO: BULBO, BULO: BULBO, vs: VS, RECTIO: RECTO}
+patch_depth: 8
+patch_side: 128

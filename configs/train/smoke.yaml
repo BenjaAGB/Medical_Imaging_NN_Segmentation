@@ -1,0 +1,15 @@
+model: unet5
+mode: 2_5d
+normalization: multi_window
+augmentation: none
+loss: bce_dice
+sampling: natural
+base_channels: 2
+max_channels: 16
+epochs: 1
+batch_size: 1
+num_workers: 0
+steps_per_epoch: 2
+validation_batches: 1
+precision: fp32
+min_free_disk_gb: 0.1

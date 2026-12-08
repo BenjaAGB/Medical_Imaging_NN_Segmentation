@@ -1,0 +1,11 @@
+# Core; select an appropriate CUDA-enabled PyTorch wheel for your server.
+torch>=2.5
+numpy>=2,<3
+scipy>=1.14
+scikit-image>=0.25
+pydicom>=3
+matplotlib>=3.9
+PyYAML>=6
+pandas>=2.2
+psutil>=5.9
+pytest>=8

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nn-segmentation-ct"
+version = "0.1.0"
+description = "Research CT segmentation with partial six-organ supervision"
+requires-python = ">=3.10,<3.12"
+dependencies = ["torch>=2.5", "numpy>=2,<3", "scipy>=1.14", "scikit-image>=0.25", "pydicom>=3", "matplotlib>=3.9", "PyYAML>=6", "pandas>=2.2", "psutil>=5.9"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+external = ["SimpleITK>=2.4", "nibabel>=5", "nnunetv2==2.6.2", "TotalSegmentator==2.11.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["Functions*", "models*", "Training*", "Dataset_Generation*", "Evaluation*", "Inference*", "DICOM*", "Benchmarks*", "tests*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

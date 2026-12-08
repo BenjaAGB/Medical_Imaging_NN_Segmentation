@@ -1,0 +1,10 @@
+# Baseline congelado
+U-Net5 propia2.5D original, semilla43, época7, selecciónjoint_v1. best.pth SHA256: `90bc89d60b4dc253d3c467aba15e446b70892db5e8463170adcd94136d140d6f`. Configuración exacta en checkpoints/baseline/model_config.json y baseline.lock.yaml.
+
+Dos ventanas[-160,240] y[-500,1500]; orden slice-major: dos ventanas del vecino menor, dos de central, dos del mayor. Sinaugmentation ni postprocesamiento; seislogits→sigmoid→umbral0,5. GroupNorm/ReLU, cinco reducciones/expansiones, base16,max256. Inferencia exacta reproduce lotes4 y AMPbf16 en Ada, incluida la separación de bordes experimentales respecto de los lotesstrict. No basta con copiar pesos cambiando preprocesamiento o lotes.
+
+La migración solo cambia rutas y fingerprint de metadatos regenerados; no cambia los tensores. La regeneración se contrasta con arrays originales y sourceSHA. `reports/baseline_equivalence.json` contiene igualdad bit a bit real de probabilidades y máscaras de P003/P086; sin desplazar, interpolar ni reasignar índices. La evaluación completa de719centralesvalidation produjo Diceválido0,7509605 y Dicepositivo0,8570517, equivalentes al informe congelado. No son métricas clínicas.
+
+El paquete público no lleva pesos. Suministre privadamente la carpetabaseline completa y verifique el SHA. La inferencia sinGT no necesita Data/Procesados ni RTSTRUCT. La evaluación sí necesita el dataset con fingerprint correspondiente. Si se regenera en una nueva versión y cambian los manifests, primero demostrar equivalencia de HU/máscaras y registrar un nuevo modelo_config de evaluación; no desactivar a ciegas el control de integridad.
+
+`requirements-tested.txt` registra las versiones exactas de las dependencias principales realmente ejecutadas, incluido el sufijo CUDA del wheel PyTorch. Es una instantánea del entorno probado, no una promesa de que ese wheel esté disponible en PyPI o sea compatible con cualquier controlador. `environment.yml` es la receta portable de instalación; no se verificó crear un entorno nuevo durante esta tarea.

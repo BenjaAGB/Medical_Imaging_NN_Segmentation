@@ -1,0 +1,14 @@
+# Contrato de datos y regeneración
+Los seis canales independientes son, en este orden: VEJIGA, RECTO, BULBO, FEMUR DER, FEMUR IZQ, VS. No son clases mutuamente excluyentes. CTV/PTV/External/DUMMY y otros ROI se ignoran. Los alias y uniones históricas de polígonos anidados solo se aplican donde fueron aprobados y sellados en Data/manifests/review_policy.json; no se deducen nuevos alias ni lateralidad.
+
+`inventory` descubre CT y RTSTRUCT; `geometry` valida frame, serie, rejillaXY, orientación y coordenadas físicas; `masks` primero resuelve SOP UID y comprueba coplanaridad y luego, cuando procede, busca un único plano físico compatible. Tolerancia de plano0,1mm, regularidad0,05mm: no se amplían para rescatar planos alejados. Duplicados geométricos no cancelan una máscara por XOR accidental. Las incertidumbres quedan registradas y loss_valid=False; no se interpolan contornos ni fondos.
+
+El rasterizador usa centros de píxel y las convenciones auditadas de unión/XOR. La verificación implementa una transformación afín independiente. Un píxel de frontera de P100/FEMURIZQ presenta discrepancia de coma flotante (~2,84e-14píxeles); la comprobación racional exacta de las coordenadas DICOM confirma el valor guardado. No se altera ninguna máscara ni se acepta una diferencia fuera de esa frontera física exacta.
+
+CT HU float32 `(Z,H,W)`, máscaras binarias uint8 `(6,Z,H,W)`, metadatos con `slice_loss_valid[Z][6]`. El cargador aplica HU windowing en memoria. No altera los HU. En3D se almacena además `voxel_validity.npz` con `(6,Z,H,W)`; solo los vóxeles verificados contribuyen a pérdida/métricas.
+
+2D contiene centrales con al menos un ROI positivo verificado.2.5D toma los cortes físicos reales más cercanos por ambos lados con distancia<=5mm, misma rejilla/serie. El orden es menor proyección sobre la normal DICOM, central, mayor proyección; no implica inferior/superior anatómico universal. No se fuerza simetría, no se interpola y no se usa solo Z. Los planos sin contexto conservan2D.
+
+Para3D se requiere una rejilla nativa regular compatible, longitud suficiente y XY divisible por el parche. La configuración de construcción usa parches8×128×128; se conserva el espaciado físico original entre pacientes, sin prometer isotropía. La compatibilidad física entre cortes (physical_context_edges) se distingue de regularidad del espaciado (valid_context_edges). El entrenamiento3D verifica elegibilidad de nuevo; no interpreta un volumen irregular como un tensor regular.
+
+Los pacientes conservan splits70/15/15 y la identidad queda sellada en manifiestos privados; no se vuelve a sortear. Se generan índices2D/2.5D/3D, manifest de volúmenes y reportes de geometría/validez. `validate_dataset` compara todos los HU y contornos con DICOM, índices, referencias, máscaras, validez y ausencia de fugas. P099 sinRTSTRUCT queda fuera del suministro anotado. Los campossource_private y UID son sensibles aunque haya seudónimos.
